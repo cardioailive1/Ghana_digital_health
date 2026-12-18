@@ -4,8 +4,14 @@
 # ============================================================
 
 databases:
+  # IMPORTANT: Render's FREE Postgres is deleted 30 days after creation
+  # (+14-day grace), with no backups — it previously took the web service
+  # down with "P1001: Can't reach database server" once the host was deleted.
+  # basic-256mb (new plan ID 0.1c-256mb, ~$6/mo) is the smallest paid plan and
+  # does NOT expire. Keep this paid so a Blueprint sync never downgrades it
+  # back to the free, self-deleting plan.
   - name: cardio-ai-postgres
-    plan: free               # Render free PostgreSQL (current supported plan)
+    plan: basic-256mb        # paid, persistent — never expires
     databaseName: cardioai_ghana
     user: cardioai
 
